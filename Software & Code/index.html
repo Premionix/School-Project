@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="calculator">
+    <div class="header">
+      <h2>Calculator</h2>
+      <button id="curr-btn" class="mode-btn" onclick="toggleCurrency()">
+        IQD ⇄ USD
+      </button>
+    </div>
+
+    <!-- Screen -->
+    <div class="display-box">
+      <div id="top-display"></div>
+      <div id="display">0</div>
+    </div>
+
+    <!-- Currency Converter (hidden until clicked) -->
+    <div id="currency-panel" class="currency-box hidden">
+      <p class="rate-text">Rate: 1 USD = 1,700 IQD</p>
+      <div class="currency-btns">
+        <button class="btn btn-curr" onclick="convertCurrency('toUSD')">IQD → USD</button>
+        <button class="btn btn-curr" onclick="convertCurrency('toIQD')">USD → IQD</button>
+      </div>
+    </div>
+
+    <!-- Scientific Operations -->
+    <div class="sci-grid">
+      <button class="btn btn-sci" onclick="addToScreen('√(')">√x</button>
+      <button class="btn btn-sci" onclick="addToScreen('²')">x²</button>
+      <button class="btn btn-sci" onclick="addToScreen('^')">xʸ</button>
+      <button class="btn btn-sci" onclick="addToScreen('(')">(</button>
+      <button class="btn btn-sci" onclick="addToScreen(')')">)</button>
+
+      <button class="btn btn-sci" onclick="addToScreen('sin(')">sin</button>
+      <button class="btn btn-sci" onclick="addToScreen('cos(')">cos</button>
+      <button class="btn btn-sci" onclick="addToScreen('log(')">log</button>
+      <button class="btn btn-sci" onclick="addToScreen('π')">π</button>
+      <button class="btn btn-sci" onclick="addToScreen('%')">%</button>
+    </div>
+
+    <!-- Basic Buttons -->
+    <div class="btn-grid">
+      <button class="btn btn-top btn-wide" onclick="clearDisplay()">C</button>
+      <button class="btn btn-top" onclick="deleteLast()">DEL</button>
+      <button class="btn btn-op" onclick="addToScreen('÷')">÷</button>
+
+      <button class="btn" onclick="addToScreen('7')">7</button>
+      <button class="btn" onclick="addToScreen('8')">8</button>
+      <button class="btn" onclick="addToScreen('9')">9</button>
+      <button class="btn btn-op" onclick="addToScreen('×')">×</button>
+
+      <button class="btn" onclick="addToScreen('4')">4</button>
+      <button class="btn" onclick="addToScreen('5')">5</button>
+      <button class="btn" onclick="addToScreen('6')">6</button>
+      <button class="btn btn-op" onclick="addToScreen('−')">−</button>
+
+      <button class="btn" onclick="addToScreen('1')">1</button>
+      <button class="btn" onclick="addToScreen('2')">2</button>
+      <button class="btn" onclick="addToScreen('3')">3</button>
+      <button class="btn btn-op" onclick="addToScreen('+')">+</button>
+
+      <button class="btn btn-wide" onclick="addToScreen('0')">0</button>
+      <button class="btn" onclick="addToScreen('.')">.</button>
+      <button class="btn btn-eq" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
